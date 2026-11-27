@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Manrope", sans-serif;
+    background: #f7f8fa;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      opacity 180ms ease;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid #e6c141;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    color: #0877a8;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    margin-top: 0.75rem;
+    max-width: 760px;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #536573;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    border: 1px solid #dce3e7;
+    border-radius: 0.75rem;
+    background: #f9fafb;
+    padding: 0.85rem 1rem;
+    color: #15324b;
+    font-size: 0.875rem;
+    font-weight: 500;
+    outline: none;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .field input:focus,
+  .field select:focus {
+    border-color: #0877a8;
+    box-shadow: 0 0 0 3px rgb(8 119 168 / 12%);
+  }
+
+  .field input::placeholder {
+    color: #9aa5ad;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

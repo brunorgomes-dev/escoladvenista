@@ -1,0 +1,980 @@
+import { FormEvent, useEffect, useState } from "react";
+
+const levels = [
+  {
+    age: "6 meses — 3 anos",
+    title: "Creche",
+    text: "Cuidado atento, afeto e estímulos adequados para cada descoberta nos primeiros anos de vida.",
+    color: "bg-[#e7f5fb] text-[#0877a8]",
+    image: "/assets/banner-valores-1.png",
+    imagePosition: "50% 22%",
+  },
+  {
+    age: "4 — 6 anos",
+    title: "Pré-escolar",
+    text: "Experiências lúdicas que desenvolvem autonomia, linguagem, criatividade e convivência.",
+    color: "bg-[#fff5d6] text-[#916c00]",
+    image: "/assets/banner-valores-3.png",
+    imagePosition: "50% 18%",
+  },
+  {
+    age: "1º — 4º ano",
+    title: "Ensino Básico",
+    text: "Aprendizagem sólida, pensamento crítico e valores para crianças dos 6 aos 10 anos.",
+    color: "bg-[#e9f5ec] text-[#26763a]",
+    image: "/assets/banner-valores-2.png",
+    imagePosition: "50% 18%",
+  },
+];
+
+const banners = [
+  {
+    src: "/assets/banner-valores-1.png",
+    alt: "Aluna da Educação Adventista — valores para a vida",
+  },
+  { src: "/assets/banner-valores-2.png", alt: "Aluna da Educação Adventista — 130 anos" },
+  {
+    src: "/assets/banner-valores-3.png",
+    alt: "Aluno da Educação Adventista — muito além do ensino",
+  },
+];
+
+const activities = [
+  ["Família presente", "Encontros trimestrais com pais e encarregados de educação."],
+  ["Capelania", "Momentos semanais de reflexão e formação espiritual com os alunos."],
+  ["Aprender fora da sala", "Visitas de estudo, intercâmbios e contacto com instituições."],
+  ["Datas que inspiram", "Semanas especiais e programas de Natal, família e alimentação."],
+];
+
+const articles = [
+  {
+    slug: "dicas-para-escolher-a-escola-dos-seus-filhos",
+    category: "Família & educação",
+    readTime: "5 minutos",
+    title: "Dicas para escolher a escola dos seus filhos",
+    summary:
+      "Saiba o que observar para fazer uma escolha consciente, alinhada às necessidades do seu filho e aos valores da sua família.",
+    image: "/assets/blog-escolher-escola.png",
+    imageAlt: "Professora e alunos participando de uma aula",
+    introduction: [
+      "Depois de casa, a escola é o ambiente mais presente na rotina de uma criança. A sua importância vai muito além da transmissão de conhecimentos: ela participa na formação do caráter, das relações e da maneira como cada aluno compreende o mundo.",
+      "Por isso, antes de escolher, faça uma lista do que a sua família considera indispensável. Visite as instituições, converse com a equipa e observe como cada proposta responde às necessidades reais do seu filho.",
+    ],
+    sections: [
+      {
+        title: "1. Estrutura física",
+        text: "Conheça os espaços, verifique a segurança e perceba se o ambiente acolhe bem a faixa etária da criança. Uma visita presencial ajuda a compreender como os alunos circulam, brincam e aprendem durante o dia.",
+      },
+      {
+        title: "2. Método pedagógico",
+        text: "Pergunte sobre conteúdos, idiomas, atividades extracurriculares e sobre a forma como a escola respeita diferentes ritmos de aprendizagem. A proposta deve estimular o aluno sem deixar de acolher as suas necessidades.",
+      },
+      {
+        title: "3. Equipa qualificada",
+        text: "Conheça os profissionais que acompanharão o seu filho e a experiência pedagógica que sustenta o trabalho diário. Uma boa proposta ganha vida através de educadores preparados e atentos.",
+      },
+      {
+        title: "4. Valores",
+        text: "Procure uma escola que dialogue com os princípios da família e forme o aluno de maneira integral. Em Cabo Verde, considere também a proximidade, os horários e a relação da escola com a comunidade.",
+      },
+    ],
+    conclusion:
+      "A educação recebida hoje ajuda a determinar as possibilidades de amanhã. Por isso, esta decisão merece tempo, diálogo e atenção. Visite a escola, faça perguntas e observe se o ambiente transmite confiança à sua família.",
+  },
+  {
+    slug: "educacao-integral-corpo-mente-e-espirito",
+    category: "Proposta educacional",
+    readTime: "4 minutos",
+    title: "Educação integral: corpo, mente e espírito",
+    summary:
+      "Entenda como a filosofia Adventista procura desenvolver cada criança de forma equilibrada e com propósito.",
+    image: "/assets/hero-school.jpg",
+    imageAlt: "Crianças aprendendo juntas em ambiente escolar",
+    introduction: [
+      "Educar é olhar para a criança por inteiro. A aprendizagem académica é essencial, mas torna-se ainda mais significativa quando caminha ao lado do cuidado com a saúde, das relações, dos valores e da espiritualidade.",
+      "Na Educação Adventista, esta visão integral orienta experiências que ajudam cada aluno a conhecer, refletir, agir e conviver de maneira responsável.",
+    ],
+    sections: [
+      {
+        title: "Aprender com significado",
+        text: "Os conteúdos são relacionados com situações da vida, incentivando curiosidade, pensamento crítico e autonomia. O aluno não é apenas recetor: participa ativamente da construção do conhecimento.",
+      },
+      {
+        title: "Cuidar do corpo e das emoções",
+        text: "Hábitos saudáveis, movimento, respeito ao ritmo infantil e relações seguras fazem parte do processo educativo. Um ambiente acolhedor dá à criança confiança para explorar e aprender.",
+      },
+      {
+        title: "Valores que orientam escolhas",
+        text: "Princípios bíblico-cristãos como respeito, serviço, honestidade e compaixão são vividos no quotidiano escolar e complementam a formação iniciada em família.",
+      },
+    ],
+    conclusion:
+      "Esta é a essência do lema “Educar para a Eternidade”: preparar crianças capazes de aprender continuamente, cuidar de si e dos outros e contribuir de forma positiva para a comunidade.",
+  },
+  {
+    slug: "familia-e-escola-uma-parceria-que-transforma",
+    category: "Comunidade escolar",
+    readTime: "4 minutos",
+    title: "Família e escola: uma parceria que transforma",
+    summary:
+      "A proximidade entre educadores e encarregados de educação fortalece a aprendizagem e o desenvolvimento infantil.",
+    image: "/assets/classroom.jpg",
+    imageAlt: "Sala de aula preparada para receber os alunos",
+    introduction: [
+      "A criança aprende melhor quando percebe que família e escola caminham na mesma direção. Uma relação próxima cria segurança, facilita a identificação de necessidades e torna cada conquista ainda mais significativa.",
+      "Essa parceria é construída com escuta, respeito e comunicação frequente — não apenas quando surge uma dificuldade, mas durante todo o percurso escolar.",
+    ],
+    sections: [
+      {
+        title: "Comunicação clara e constante",
+        text: "Partilhar informações sobre rotina, aprendizagem e bem-estar ajuda educadores e famílias a compreenderem melhor cada criança e a oferecerem respostas coerentes.",
+      },
+      {
+        title: "Participação que aproxima",
+        text: "Reuniões trimestrais, atividades especiais, visitas e momentos de convivência permitem que os encarregados conheçam o trabalho da escola e façam parte da experiência educativa.",
+      },
+      {
+        title: "Responsabilidades partilhadas",
+        text: "A escola orienta e acompanha o desenvolvimento pedagógico; a família reforça hábitos, valores e incentivo em casa. Quando cada parte assume o seu papel, todos avançam.",
+      },
+    ],
+    conclusion:
+      "Mais do que acompanhar resultados, participar da vida escolar é demonstrar à criança que aprender importa. Juntos, família e escola constroem uma base sólida para o presente e o futuro.",
+  },
+];
+
+function Icon({
+  name,
+  className = "h-5 w-5",
+}: {
+  name:
+    | "arrow"
+    | "book"
+    | "calendar"
+    | "check"
+    | "clock"
+    | "heart"
+    | "location"
+    | "mail"
+    | "menu"
+    | "phone"
+    | "spark"
+    | "x";
+  className?: string;
+}) {
+  const paths = {
+    arrow: (
+      <>
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </>
+    ),
+    book: (
+      <>
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+      </>
+    ),
+    calendar: (
+      <>
+        <path d="M6 2v4M18 2v4M3 9h18" />
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+      </>
+    ),
+    check: <path d="m5 12 4 4L19 6" />,
+    clock: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+    heart: (
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+    ),
+    location: (
+      <>
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
+    mail: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </>
+    ),
+    menu: (
+      <>
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </>
+    ),
+    phone: (
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9Z" />
+    ),
+    spark: (
+      <>
+        <path d="m12 3-1.4 4.1L6.5 8.5l4.1 1.4L12 14l1.4-4.1 4.1-1.4-4.1-1.4L12 3Z" />
+        <path d="m19 15-.7 2.3L16 18l2.3.7L19 21l.7-2.3L22 18l-2.3-.7L19 15Z" />
+      </>
+    ),
+    x: (
+      <>
+        <path d="m6 6 12 12M18 6 6 18" />
+      </>
+    ),
+  };
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[name]}
+    </svg>
+  );
+}
+
+function ArticlePage({
+  article,
+  onNavigateHome,
+}: {
+  article: (typeof articles)[number];
+  onNavigateHome: (hash?: string) => void;
+}) {
+  return (
+    <div className="min-h-screen bg-[#f7f8fa] text-[#15324b]">
+      <header className="bg-[#15324b] text-white">
+        <div className="mx-auto flex h-24 max-w-[1240px] items-center justify-between px-5 sm:px-8">
+          <a
+            href="/"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigateHome();
+            }}
+          >
+            <img
+              src="/assets/logo-ea-branco.svg"
+              alt="Educação Adventista"
+              className="h-11 w-auto"
+            />
+          </a>
+          <a
+            href="/#blog"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigateHome("#blog");
+            }}
+            className="inline-flex items-center gap-2 text-sm font-bold text-white/80 hover:text-[#e6c141]"
+          >
+            <Icon name="arrow" className="h-4 w-4 rotate-180" /> Voltar às notícias
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section className="bg-[#15324b] pb-36 pt-14 text-white sm:pt-20">
+          <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
+            <span className="text-xs font-extrabold uppercase tracking-[.18em] text-[#e6c141]">
+              {article.category}
+            </span>
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-[-.045em] sm:text-6xl">
+              {article.title}
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/70">
+              {article.summary}
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-white/50">
+              <Icon name="clock" className="h-4 w-4" /> Leitura de {article.readTime}
+            </span>
+          </div>
+        </section>
+
+        <article className="mx-auto -mt-24 max-w-[1040px] px-5 pb-24 sm:px-8">
+          <img
+            src={article.image}
+            alt={article.imageAlt}
+            className="aspect-[16/8.5] w-full rounded-[30px] object-cover shadow-[0_22px_70px_rgba(21,50,75,.18)]"
+          />
+          <div className="mx-auto max-w-3xl py-12 text-[16px] leading-8 text-[#5d6f7b] sm:py-16">
+            {article.introduction.map((paragraph) => (
+              <p key={paragraph} className="mb-5">
+                {paragraph}
+              </p>
+            ))}
+            <div className="my-10 space-y-8">
+              {article.sections.map((section) => (
+                <section key={section.title}>
+                  <h2 className="text-xl font-extrabold text-[#15324b]">{section.title}</h2>
+                  <p className="mt-2">{section.text}</p>
+                </section>
+              ))}
+            </div>
+            <div className="rounded-[24px] bg-[#fff6d7] p-7 text-[#705900] sm:p-9">
+              <h2 className="font-extrabold">Para refletir</h2>
+              <p className="mt-2 text-[15px] leading-7">{article.conclusion}</p>
+            </div>
+            <a
+              href="/#matricula"
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigateHome("#matricula");
+              }}
+              className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#0877a8] px-7 py-4 text-sm font-extrabold text-white hover:bg-[#15324b]"
+            >
+              Conhecer a nossa escola <Icon name="arrow" />
+            </a>
+          </div>
+        </article>
+      </main>
+
+      <footer className="bg-[#0d273d] px-5 py-8 text-center text-xs text-white/50">
+        © 2026 Escola Adventista de São Vicente · Educar para a Eternidade
+      </footer>
+    </div>
+  );
+}
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+
+  useEffect(() => {
+    const article = articles.find((item) => `/noticias/${item.slug}` === currentPath);
+    document.title = article
+      ? `${article.title} | Escola Adventista de São Vicente`
+      : "Escola Adventista de São Vicente | Educar para a Eternidade";
+  }, [currentPath]);
+
+  useEffect(() => {
+    const handlePopState = () => setCurrentPath(window.location.pathname);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrentSlide((slide) => (slide + 1) % banners.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  function submitInterest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent("Interesse em matrícula 2026");
+    const body = encodeURIComponent(
+      `Nome do responsável: ${data.get("responsavel")}\nTelefone: ${data.get("telefone")}\nE-mail: ${data.get("email")}\nNome da criança: ${data.get("crianca")}\nNível de interesse: ${data.get("nivel")}`,
+    );
+    setSent(true);
+    window.location.href = `mailto:escolaadventista.sv@gmail.com?subject=${subject}&body=${body}`;
+  }
+
+  const closeMenu = () => setMenuOpen(false);
+
+  function navigateHome(hash?: string) {
+    window.history.pushState({}, "", hash ? `/${hash}` : "/");
+    setCurrentPath("/");
+    window.requestAnimationFrame(() => {
+      if (hash) document.querySelector(hash)?.scrollIntoView();
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  function navigateToArticle(slug: string) {
+    const path = `/noticias/${slug}`;
+    window.history.pushState({}, "", path);
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const selectedArticle = articles.find((article) => `/noticias/${article.slug}` === currentPath);
+  if (selectedArticle) {
+    return <ArticlePage article={selectedArticle} onNavigateHome={navigateHome} />;
+  }
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-[#f7f8fa] text-[#15324b]">
+      <header className="absolute inset-x-0 top-0 z-50">
+        <div className="bg-[#0d273d]/85 text-white backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-3 text-[12px] sm:px-8">
+            <span className="hidden items-center gap-2 sm:flex">
+              <Icon name="location" className="h-4 w-4 text-[#e6c141]" /> Praça Nova, Mindelo — São
+              Vicente
+            </span>
+            <span className="font-semibold tracking-wide">Educar para a Eternidade</span>
+            <a
+              className="flex items-center gap-2 transition hover:text-[#e6c141]"
+              href="tel:+2382324548"
+            >
+              <Icon name="phone" className="h-4 w-4" /> 232 45 48
+            </a>
+          </div>
+        </div>
+        <nav className="border-b border-white/15 bg-[#15324b]/95 text-white backdrop-blur-md">
+          <div className="mx-auto flex h-[82px] max-w-[1240px] items-center justify-between px-5 sm:px-8">
+            <a href="#inicio" className="flex items-center gap-3" aria-label="Ir para o início">
+              <img
+                src="/assets/logo-ea-branco.svg"
+                alt="Educação Adventista"
+                className="h-11 w-auto"
+              />
+              <span className="hidden border-l border-white/25 pl-3 text-[11px] font-bold uppercase leading-tight tracking-[.12em] sm:block">
+                Pr. Francisco Cordas
+                <br />
+                <b className="text-[#e6c141]">Jardim Nosso Amiguinho</b>
+              </span>
+            </a>
+            <div className="hidden items-center gap-8 text-[13px] font-bold lg:flex">
+              <a href="#sobre">A escola</a>
+              <a href="#ensino">Ensino</a>
+              <a href="#experiencias">Experiências</a>
+              <a href="#contactos">Contactos</a>
+              <a
+                href="#matricula"
+                className="rounded-full bg-[#e6c141] px-6 py-3 text-[#15324b] transition hover:bg-white"
+              >
+                Matrícula 2026
+              </a>
+            </div>
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-white/30 lg:hidden"
+              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={menuOpen}
+            >
+              <Icon name={menuOpen ? "x" : "menu"} />
+            </button>
+          </div>
+          {menuOpen && (
+            <div className="border-t border-white/10 bg-[#15324b] px-6 py-6 lg:hidden">
+              <div className="flex flex-col gap-5 text-base font-semibold">
+                <a onClick={closeMenu} href="#sobre">
+                  A escola
+                </a>
+                <a onClick={closeMenu} href="#ensino">
+                  Ensino
+                </a>
+                <a onClick={closeMenu} href="#experiencias">
+                  Experiências
+                </a>
+                <a onClick={closeMenu} href="#contactos">
+                  Contactos
+                </a>
+                <a
+                  onClick={closeMenu}
+                  href="#matricula"
+                  className="rounded-full bg-[#e6c141] px-5 py-3 text-center text-[#15324b]"
+                >
+                  Matrícula 2026
+                </a>
+              </div>
+            </div>
+          )}
+        </nav>
+      </header>
+
+      <main>
+        <section id="inicio" className="relative overflow-hidden bg-[#f7a91b] pt-[118px]">
+          <div
+            className="relative aspect-[1920/849] min-h-[220px] w-full"
+            aria-roledescription="carrossel"
+            aria-label="Campanha Educação Adventista"
+          >
+            {banners.map((banner, index) => (
+              <img
+                key={banner.src}
+                src={banner.src}
+                alt={banner.alt}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
+                  currentSlide === index ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+                aria-hidden={currentSlide !== index}
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+            ))}
+            <button
+              type="button"
+              onClick={() => setCurrentSlide((currentSlide - 1 + banners.length) % banners.length)}
+              className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-[#15324b]/60 text-white shadow-lg backdrop-blur transition hover:bg-[#15324b] sm:left-7 sm:h-12 sm:w-12"
+              aria-label="Banner anterior"
+            >
+              <Icon name="arrow" className="h-5 w-5 rotate-180" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrentSlide((currentSlide + 1) % banners.length)}
+              className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/35 bg-[#15324b]/60 text-white shadow-lg backdrop-blur transition hover:bg-[#15324b] sm:right-7 sm:h-12 sm:w-12"
+              aria-label="Próximo banner"
+            >
+              <Icon name="arrow" className="h-5 w-5" />
+            </button>
+            <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2 sm:bottom-6">
+              {banners.map((banner, index) => (
+                <button
+                  key={banner.src}
+                  type="button"
+                  onClick={() => setCurrentSlide(index)}
+                  className={`h-2.5 rounded-full shadow-sm transition-all ${
+                    currentSlide === index ? "w-8 bg-white" : "w-2.5 bg-white/55 hover:bg-white"
+                  }`}
+                  aria-label={`Ver banner ${index + 1}`}
+                  aria-current={currentSlide === index ? "true" : undefined}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="relative z-10 mx-auto -mt-7 max-w-[1240px] px-5 sm:px-8">
+          <div className="grid overflow-hidden rounded-[24px] bg-white shadow-[0_22px_70px_rgba(21,50,75,.16)] md:grid-cols-3">
+            {[
+              ["2", "unidades em Cabo Verde"],
+              ["10.322", "Instituições no Mundo"],
+              ["2.330.305", "Alunos pelo Mundo"],
+            ].map(([number, label], i) => (
+              <div
+                key={label}
+                className={`flex flex-col items-start gap-1 px-7 py-6 sm:flex-row sm:items-center sm:gap-4 ${i ? "border-t border-[#e6e9ec] md:border-l md:border-t-0" : ""}`}
+              >
+                <strong className="text-2xl font-extrabold text-[#0877a8] sm:text-3xl">
+                  {number}
+                </strong>
+                <span className="text-xs font-semibold leading-5 text-[#5f7180] sm:max-w-32">
+                  {label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="sobre"
+          className="mx-auto grid max-w-[1240px] gap-14 px-5 py-28 sm:px-8 lg:grid-cols-[.92fr_1.08fr] lg:items-center"
+        >
+          <div className="relative">
+            <div className="overflow-hidden rounded-[32px]">
+              <img
+                src="/assets/classroom.jpg"
+                alt="Sala de aula acolhedora e iluminada"
+                className="aspect-[4/4.5] w-full object-cover lg:aspect-[4/4.2]"
+              />
+            </div>
+            <div className="absolute -bottom-7 -right-2 max-w-52 rounded-[24px] bg-[#e6c141] p-6 shadow-xl sm:right-[-24px]">
+              <Icon name="heart" className="mb-4 h-8 w-8" />
+              <p className="text-sm font-extrabold leading-5">
+                Cuidamos de cada criança como única.
+              </p>
+            </div>
+          </div>
+          <div>
+            <p className="eyebrow">A nossa história</p>
+            <h2 className="section-title">
+              Raízes profundas.
+              <br />
+              Olhos no futuro.
+            </h2>
+            <p className="mt-7 text-base leading-8 text-[#5b6d7b]">
+              A Escola Adventista em São Vicente nasceu em 1954, a partir da visão do Pastor
+              Francisco Cordas. Começou numa única sala ao lado da igreja, levando educação e
+              esperança às famílias de Mindelo.
+            </p>
+            <p className="mt-5 text-base leading-8 text-[#5b6d7b]">
+              Reaberta em 2016 pela iniciativa de professores, pais e membros da comunidade, vive
+              hoje um novo capítulo: seis turmas, cerca de 130 alunos e uma proposta que une
+              excelência académica, afeto e princípios cristãos.
+            </p>
+            <div className="mt-9 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[#dfe5e9] bg-white p-5">
+                <Icon name="spark" className="mb-3 h-6 w-6 text-[#0877a8]" />
+                <b className="block text-sm">Formação integral</b>
+                <span className="mt-1 block text-xs leading-5 text-[#71808b]">
+                  Desenvolvimento físico, mental, social e espiritual.
+                </span>
+              </div>
+              <div className="rounded-2xl border border-[#dfe5e9] bg-white p-5">
+                <Icon name="book" className="mb-3 h-6 w-6 text-[#0877a8]" />
+                <b className="block text-sm">Educação com propósito</b>
+                <span className="mt-1 block text-xs leading-5 text-[#71808b]">
+                  Conhecimento aplicado à vida e guiado por valores.
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="ensino" className="bg-[#edf2f5] pb-20 pt-28">
+          <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Cada fase importa</p>
+              <h2 className="section-title">Um percurso de descobertas.</h2>
+              <p className="mt-5 text-[#60717e]">
+                Acompanhamento próximo e experiências adequadas a cada etapa do desenvolvimento.
+              </p>
+            </div>
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {levels.map((level) => (
+                <article
+                  key={level.title}
+                  className="group rounded-[28px] bg-white p-7 shadow-[0_8px_30px_rgba(21,50,75,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(21,50,75,.11)] sm:p-9"
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`rounded-full px-4 py-2 text-xs font-extrabold ${level.color}`}
+                    >
+                      {level.age}
+                    </span>
+                    <img
+                      src={level.image}
+                      alt={`Aluno representando ${level.title}`}
+                      className="h-16 w-16 rounded-full border-4 border-white object-cover shadow-[0_8px_24px_rgba(21,50,75,.16)]"
+                      style={{ objectPosition: level.imagePosition }}
+                    />
+                  </div>
+                  <h3 className="mt-7 text-2xl font-extrabold">{level.title}</h3>
+                  <p className="mt-4 min-h-20 text-sm leading-7 text-[#6d7c87]">{level.text}</p>
+                  <div className="mt-8 flex items-center gap-2 border-t border-[#e6eaed] pt-5 text-xs font-bold text-[#0877a8]">
+                    <Icon name="check" className="h-4 w-4" /> Inglês extracurricular disponível
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="relative z-10 mx-auto -mt-10 max-w-[1240px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-5 rounded-[24px] bg-[#15324b] p-7 text-white shadow-[0_22px_70px_rgba(21,50,75,.18)] sm:flex-row sm:items-center sm:p-9">
+            <div className="flex items-start gap-4">
+              <div className="rounded-full bg-white/10 p-3">
+                <Icon name="clock" />
+              </div>
+              <div>
+                <b className="block text-lg">Horários pensados para as famílias</b>
+                <p className="mt-1 text-sm text-white/65">
+                  Ensino Básico: 8h–12h30 ou 13h–17h30 · Creche e Pré-escolar: até às 16h ou 18h
+                </p>
+              </div>
+            </div>
+            <a href="#contactos" className="shrink-0 text-sm font-bold text-[#e6c141]">
+              Falar com a secretaria →
+            </a>
+          </div>
+        </div>
+
+        <section id="experiencias" className="mx-auto max-w-[1240px] px-5 pb-28 pt-24 sm:px-8">
+          <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+            <div>
+              <p className="eyebrow">Muito além da sala</p>
+              <h2 className="section-title">Vivências que ficam na memória.</h2>
+              <p className="mt-6 leading-8 text-[#62737f]">
+                A escola é um espaço vivo, onde aprender também significa conviver, servir, criar e
+                explorar o mundo.
+              </p>
+            </div>
+            <div className="grid gap-px overflow-hidden rounded-[28px] bg-[#dfe5e8] sm:grid-cols-2">
+              {activities.map(([title, text], i) => (
+                <div key={title} className="bg-white p-7 sm:p-8">
+                  <span className="mb-6 grid h-10 w-10 place-items-center rounded-full bg-[#edf6fa] text-sm font-extrabold text-[#0877a8]">
+                    {i + 1}
+                  </span>
+                  <h3 className="font-extrabold">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#74828c]">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="matricula" className="bg-[#0877a8] py-24 text-white">
+          <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+            <div>
+              <p className="mb-4 text-xs font-extrabold uppercase tracking-[.2em] text-[#e6c141]">
+                Matrículas 2026
+              </p>
+              <h2 className="text-4xl font-extrabold leading-tight tracking-[-.035em] sm:text-5xl">
+                O próximo capítulo começa aqui.
+              </h2>
+              <p className="mt-6 max-w-lg text-base leading-8 text-white/75">
+                Conte-nos um pouco sobre a sua família. A nossa equipa entrará em contacto para
+                apresentar a escola e orientar cada passo.
+              </p>
+              <ol className="mt-9 space-y-4 text-sm">
+                {[
+                  "Registe o seu interesse",
+                  "Agende uma visita à escola",
+                  "Receba apoio na inscrição",
+                ].map((step, i) => (
+                  <li key={step} className="flex items-center gap-4">
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-white/15 text-xs font-extrabold">
+                      {i + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <form
+              onSubmit={submitInterest}
+              className="rounded-[28px] bg-white p-6 text-[#15324b] shadow-2xl sm:p-9"
+            >
+              {sent ? (
+                <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
+                  <div className="grid h-16 w-16 place-items-center rounded-full bg-[#e5f4e9] text-[#26763a]">
+                    <Icon name="check" className="h-8 w-8" />
+                  </div>
+                  <h3 className="mt-6 text-2xl font-extrabold">Pedido preparado!</h3>
+                  <p className="mt-3 max-w-sm text-sm leading-6 text-[#6b7b86]">
+                    Abrimos o seu programa de e-mail com os dados preenchidos. Basta rever e enviar
+                    para concluir. Se não abriu, escreva para{" "}
+                    <a
+                      className="font-bold text-[#0877a8]"
+                      href="mailto:escolaadventista.sv@gmail.com"
+                    >
+                      escolaadventista.sv@gmail.com
+                    </a>{" "}
+                    ou ligue 232 45 48.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSent(false)}
+                    className="mt-7 text-sm font-bold text-[#0877a8]"
+                  >
+                    Fazer novo registo
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="mb-7">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#0877a8]">
+                      Pré-inscrição
+                    </span>
+                    <h3 className="mt-2 text-2xl font-extrabold">Vamos conhecer-nos?</h3>
+                  </div>
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <label className="field sm:col-span-2">
+                      Nome do responsável
+                      <input required name="responsavel" placeholder="O seu nome completo" />
+                    </label>
+                    <label className="field">
+                      Telefone
+                      <input required name="telefone" type="tel" placeholder="+238" />
+                    </label>
+                    <label className="field">
+                      E-mail
+                      <input required name="email" type="email" placeholder="nome@email.com" />
+                    </label>
+                    <label className="field">
+                      Nome da criança
+                      <input required name="crianca" placeholder="Nome completo" />
+                    </label>
+                    <label className="field">
+                      Nível de interesse
+                      <select required name="nivel" defaultValue="">
+                        <option value="" disabled>
+                          Selecionar
+                        </option>
+                        <option>Creche</option>
+                        <option>Pré-escolar</option>
+                        <option>Ensino Básico</option>
+                      </select>
+                    </label>
+                  </div>
+                  <button className="mt-7 flex w-full items-center justify-center gap-3 rounded-full bg-[#e6c141] px-6 py-4 text-sm font-extrabold transition hover:bg-[#15324b] hover:text-white">
+                    Enviar o meu interesse <Icon name="arrow" />
+                  </button>
+                  <p className="mt-4 text-center text-[11px] text-[#82909a]">
+                    Os seus dados serão utilizados apenas para contacto sobre a matrícula.
+                  </p>
+                </>
+              )}
+            </form>
+          </div>
+        </section>
+
+        <section id="blog" className="bg-white py-28">
+          <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow">Fique ligado!</p>
+                <h2 className="section-title">Conteúdos para a família.</h2>
+              </div>
+              <p className="max-w-md text-sm leading-7 text-[#6b7b86]">
+                Orientações práticas para acompanhar cada etapa da vida escolar com mais segurança e
+                proximidade.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {articles.map((article) => (
+                <article
+                  key={article.slug}
+                  className="group flex overflow-hidden rounded-[26px] border border-[#dce3e7] bg-[#f7f8fa] transition hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(21,50,75,.12)]"
+                >
+                  <a
+                    href={`/noticias/${article.slug}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigateToArticle(article.slug);
+                    }}
+                    className="flex w-full flex-col"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <img
+                        src={article.image}
+                        alt={article.imageAlt}
+                        className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0877a8] shadow-sm">
+                        {article.category}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-6 sm:p-7">
+                      <span className="text-[11px] font-bold text-[#82909a]">
+                        Leitura de {article.readTime}
+                      </span>
+                      <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-[-.02em]">
+                        {article.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-6 text-[#667782]">{article.summary}</p>
+                      <span className="mt-6 inline-flex items-center gap-2 border-t border-[#dce3e7] pt-5 text-sm font-extrabold text-[#0877a8]">
+                        Ler artigo{" "}
+                        <Icon
+                          name="arrow"
+                          className="h-4 w-4 transition group-hover:translate-x-1"
+                        />
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contactos" className="bg-[#f7f8fa] py-24">
+          <div className="mx-auto grid max-w-[1240px] gap-8 px-5 sm:px-8 lg:grid-cols-[1.15fr_.85fr]">
+            <div className="overflow-hidden rounded-[30px] bg-[#15324b] p-8 text-white sm:p-12">
+              <p className="eyebrow text-[#e6c141]">Onde estamos</p>
+              <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">No coração de Mindelo.</h2>
+              <p className="mt-5 max-w-lg text-sm leading-7 text-white/65">
+                Avenida 5 de Julho, Praça Nova
+                <br />
+                Cidade do Mindelo, São Vicente — Cabo Verde
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Avenida+5+de+Julho+Praça+Nova+Mindelo+Cabo+Verde"
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#15324b]"
+              >
+                <Icon name="location" /> Ver no mapa
+              </a>
+              <div className="mt-12 grid gap-3 text-sm sm:grid-cols-2">
+                <a
+                  href="tel:+2382324548"
+                  className="rounded-2xl bg-white/8 p-5 transition hover:bg-white/14"
+                >
+                  <Icon name="phone" className="mb-3 h-5 w-5 text-[#e6c141]" />
+                  <b className="block">Telefone</b>
+                  <span className="mt-1 block text-white/60">232 45 48</span>
+                </a>
+                <a
+                  href="mailto:escolaadventista.sv@gmail.com"
+                  className="rounded-2xl bg-white/8 p-5 transition hover:bg-white/14"
+                >
+                  <Icon name="mail" className="mb-3 h-5 w-5 text-[#e6c141]" />
+                  <b className="block">E-mail</b>
+                  <span className="mt-1 block break-all text-white/60">
+                    escolaadventista.sv@gmail.com
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div className="rounded-[30px] border border-[#dce3e7] bg-white p-8 sm:p-10">
+              <p className="eyebrow">Atendimento</p>
+              <h3 className="mt-3 text-2xl font-extrabold">Estamos à sua espera.</h3>
+              <div className="mt-8 space-y-7">
+                <div className="flex gap-4">
+                  <Icon name="clock" className="mt-1 h-5 w-5 shrink-0 text-[#0877a8]" />
+                  <div>
+                    <b className="text-sm">Ensino Básico</b>
+                    <p className="mt-1 text-sm leading-6 text-[#6c7b86]">
+                      Manhã: 8h às 12h30
+                      <br />
+                      Tarde: 13h às 17h30
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <Icon name="clock" className="mt-1 h-5 w-5 shrink-0 text-[#0877a8]" />
+                  <div>
+                    <b className="text-sm">Creche e Pré-escolar</b>
+                    <p className="mt-1 text-sm leading-6 text-[#6c7b86]">
+                      Período da manhã ou tarde
+                      <br />
+                      Regime único: 8h às 16h / 18h
+                    </p>
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-[#fff8de] p-5 text-sm leading-6 text-[#705900]">
+                  <b>Prefere conversar?</b>
+                  <br />
+                  Ligue para a secretaria e agende uma visita.
+                  <a
+                    href="tel:+2382324548"
+                    className="mt-4 flex w-fit items-center gap-2 rounded-full bg-[#e6c141] px-5 py-2.5 text-xs font-extrabold text-[#15324b] transition hover:bg-[#15324b] hover:text-white"
+                  >
+                    <Icon name="phone" className="h-4 w-4" /> Ligar para 232 45 48
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-[#0d273d] text-white">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
+          <div>
+            <img
+              src="/assets/logo-ea-branco.svg"
+              alt="Educação Adventista"
+              className="h-12 w-auto"
+            />
+            <p className="mt-5 max-w-sm text-xs leading-6 text-white/55">
+              Escola Adventista Pr. Francisco Cordas
+              <br />
+              Jardim Nosso Amiguinho
+            </p>
+          </div>
+          <div>
+            <b className="text-sm">Navegação</b>
+            <div className="mt-4 flex flex-col gap-3 text-xs text-white/55">
+              <a href="#sobre">A escola</a>
+              <a href="#ensino">Níveis de ensino</a>
+              <a href="#experiencias">Experiências</a>
+              <a href="#matricula">Matrículas</a>
+            </div>
+          </div>
+          <div>
+            <b className="text-sm">Contacto</b>
+            <div className="mt-4 flex flex-col gap-3 text-xs text-white/55">
+              <a href="tel:+2382324548">232 45 48</a>
+              <a href="mailto:escolaadventista.sv@gmail.com">escolaadventista.sv@gmail.com</a>
+              <span>Praça Nova, Mindelo</span>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-white/10">
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-5 text-[11px] text-white/40 sm:flex-row sm:justify-between sm:px-8">
+            <span>© 2026 Escola Adventista de São Vicente</span>
+            <span>Educar para a Eternidade</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
