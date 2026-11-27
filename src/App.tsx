@@ -1024,8 +1024,8 @@ export default function App() {
               <div className="flex items-center gap-4">
                 <span className="grid h-[88px] w-[88px] shrink-0 place-items-center rounded-2xl bg-white p-1.5 sm:h-24 sm:w-24">
                   <img
-                    src="/assets/adventurer-club-logo.png"
-                    alt="Logótipo oficial do Clube de Aventureiros"
+                    src="/assets/emblema-clube-aventureiros.png"
+                    alt="Emblema do Clube de Aventureiros"
                     loading="lazy"
                     className="h-full w-full object-contain"
                   />
