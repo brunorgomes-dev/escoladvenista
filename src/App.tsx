@@ -1088,7 +1088,20 @@ export default function App() {
         </div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-5 text-[11px] text-white/40 sm:flex-row sm:justify-between sm:px-8">
-            <span>© 2026 Escola Adventista de São Vicente</span>
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span>© 2026 Escola Adventista de São Vicente</span>
+              <span className="whitespace-nowrap">
+                desenvolvido por{" "}
+                <a
+                  href="https://inovawebdesigns.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/60 hover:text-[#e6c141] hover:underline focus-visible:text-[#e6c141]"
+                >
+                  inovawebdesigns
+                </a>
+              </span>
+            </div>
             <span>Educar para a Eternidade</span>
           </div>
         </div>
