@@ -7,7 +7,7 @@ const levels = [
     title: "Creche",
     text: "Cuidado atento, afeto e estímulos adequados para cada descoberta nos primeiros anos de vida.",
     color: "bg-[#e7f5fb] text-[#0877a8]",
-    image: "/assets/banner-valores-1.png",
+    image: "/assets/banner-72-anos-valores-pra-vida.png",
     imagePosition: "50% 22%",
   },
   {
@@ -15,7 +15,7 @@ const levels = [
     title: "Pré-escolar",
     text: "Experiências lúdicas que desenvolvem autonomia, linguagem, criatividade e convivência.",
     color: "bg-[#fff5d6] text-[#916c00]",
-    image: "/assets/banner-valores-3.png",
+    image: "/assets/banner-menino-uniforme-adventista.png",
     imagePosition: "50% 18%",
   },
   {
@@ -23,20 +23,27 @@ const levels = [
     title: "Ensino Básico",
     text: "Aprendizagem sólida, pensamento crítico e valores para crianças dos 6 aos 10 anos.",
     color: "bg-[#e9f5ec] text-[#26763a]",
-    image: "/assets/banner-valores-2.png",
+    image: "/assets/banner-garota-uniforme-adventista.png",
     imagePosition: "50% 18%",
   },
 ];
 
 const banners = [
   {
-    src: "/assets/banner-valores-1.png",
-    alt: "Aluna da Educação Adventista — valores para a vida",
+    src: "/assets/banner-jardim-nosso-amiguinho.png",
+    alt: "Aluno de uniforme na campanha dos 72 anos do Jardim Nosso Amiguinho",
   },
-  { src: "/assets/banner-valores-2.png", alt: "Aluna da Educação Adventista — 130 anos" },
   {
-    src: "/assets/banner-valores-3.png",
-    alt: "Aluno da Educação Adventista — muito além do ensino",
+    src: "/assets/banner-72-anos-valores-pra-vida.png",
+    alt: "Aluna na campanha de 72 anos da Educação Adventista: Valores pra Vida",
+  },
+  {
+    src: "/assets/banner-garota-uniforme-adventista.png",
+    alt: "Aluna com uniforme azul da Educação Adventista",
+  },
+  {
+    src: "/assets/banner-menino-uniforme-adventista.png",
+    alt: "Aluno com uniforme azul-ciano da Educação Adventista",
   },
 ];
 
@@ -546,7 +553,7 @@ export default function App() {
       <main>
         <section id="inicio" className="relative overflow-hidden bg-[#f7a91b] pt-[118px]">
           <div
-            className="relative aspect-[1920/849] min-h-[220px] w-full"
+            className="relative aspect-[1672/941] w-full"
             aria-roledescription="carrossel"
             aria-label="Campanha Educação Adventista"
           >
