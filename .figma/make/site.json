@@ -1,1 +1,11 @@
-{}
+{
+  "title": "Escola Adventista de São Vicente | Educar para a Eternidade",
+  "description": "Conheça a Escola Adventista de São Vicente, no Mindelo, Cabo Verde. Creche, pré-escolar e ensino básico com formação integral e princípios cristãos.",
+  "language": "pt-CV",
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "openGraph": {
+    "image": "https://escoladvenista.vercel.app/assets/hero-school.jpg"
+  }
+}

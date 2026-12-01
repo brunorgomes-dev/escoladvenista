@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/noticias/dicas-para-escolher-a-escola-dos-seus-filhos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noticias/educacao-integral-corpo-mente-e-espirito",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/noticias/familia-e-escola-uma-parceria-que-transforma",
+      "destination": "/index.html"
+    }
+  ]
+}
