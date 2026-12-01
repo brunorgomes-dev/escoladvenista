@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
+import TurnstileWidget from "./TurnstileWidget";
 
 const levels = [
   {
@@ -372,6 +373,10 @@ function ArticlePage({
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaError, setCaptchaError] = useState("");
+  const [captchaAttempt, setCaptchaAttempt] = useState(0);
+  const [checking, setChecking] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
@@ -395,9 +400,35 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, []);
 
-  function submitInterest(event: FormEvent<HTMLFormElement>) {
+  async function submitInterest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (checking) return;
+    if (!captchaToken) {
+      setCaptchaError("Aguarde a verificação de segurança ou conclua o desafio apresentado.");
+      return;
+    }
+
     const data = new FormData(event.currentTarget);
+    setChecking(true);
+    setCaptchaError("");
+    setCaptchaToken("");
+
+    try {
+      const response = await fetch("/api/verify-turnstile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: captchaToken }),
+      });
+      if (!response.ok || (await response.json()).valid !== true) {
+        throw new Error("Verificação recusada");
+      }
+    } catch {
+      setCaptchaError("Não foi possível confirmar a verificação. Tente novamente.");
+      setCaptchaAttempt((attempt) => attempt + 1);
+      return;
+    } finally {
+      setChecking(false);
+    }
     const subject = encodeURIComponent("Interesse em matrícula 2026");
     const body = encodeURIComponent(
       `Nome do responsável: ${data.get("responsavel")}\nTelefone: ${data.get("telefone")}\nE-mail: ${data.get("email")}\nNome da criança: ${data.get("crianca")}\nNível de interesse: ${data.get("nivel")}`,
@@ -832,7 +863,10 @@ export default function App() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSent(false)}
+                    onClick={() => {
+                      setCaptchaError("");
+                      setSent(false);
+                    }}
                     className="mt-7 text-sm font-bold text-[#0877a8]"
                   >
                     Fazer novo registo
@@ -875,8 +909,18 @@ export default function App() {
                       </select>
                     </label>
                   </div>
-                  <button className="mt-7 flex w-full items-center justify-center gap-3 rounded-full bg-[#e6c141] px-6 py-4 text-sm font-extrabold transition hover:bg-[#15324b] hover:text-white">
-                    Enviar o meu interesse <Icon name="arrow" />
+                  <TurnstileWidget
+                    key={captchaAttempt}
+                    onToken={setCaptchaToken}
+                    onError={setCaptchaError}
+                  />
+                  {captchaError && (
+                    <p role="alert" className="mt-3 text-sm text-red-700">
+                      {captchaError}
+                    </p>
+                  )}
+                  <button disabled={checking} className="mt-4 disabled:opacity-60 flex w-full items-center justify-center gap-3 rounded-full bg-[#e6c141] px-6 py-4 text-sm font-extrabold transition hover:bg-[#15324b] hover:text-white">
+                    {checking ? "A verificar…" : "Enviar o meu interesse"} <Icon name="arrow" />
                   </button>
                   <p className="mt-4 text-center text-[11px] text-[#82909a]">
                     Os seus dados serão utilizados apenas para contacto sobre a matrícula.
