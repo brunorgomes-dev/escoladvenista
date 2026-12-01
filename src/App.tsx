@@ -238,6 +238,35 @@ function Icon({
   );
 }
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    function updateVisibility() {
+      setVisible(window.scrollY > 450);
+    }
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <button
+      type="button"
+      aria-label="Voltar ao topo"
+      title="Voltar ao topo"
+      onClick={() => window.scrollTo({ top: 0 })}
+      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-[#15324b] text-[#e6c141] shadow-lg transition-colors hover:bg-[#e6c141] hover:text-[#15324b] sm:right-8"
+    >
+      <Icon name="arrow" className="h-5 w-5 -rotate-90" />
+    </button>
+  );
+}
+
+
 function ArticlePage({
   article,
   onNavigateHome,
@@ -334,6 +363,7 @@ function ArticlePage({
       <footer className="bg-[#0d273d] px-5 py-8 text-center text-xs text-white/50">
         © 2026 Escola Adventista de São Vicente · Educar para a Eternidade
       </footer>
+      <BackToTop />
     </div>
   );
 }
@@ -1109,6 +1139,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <BackToTop />
     </div>
   );
 }
