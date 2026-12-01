@@ -251,15 +251,16 @@ function BackToTop() {
     return () => window.removeEventListener("scroll", updateVisibility);
   }, []);
 
-  if (!visible) return null;
-
   return (
     <button
       type="button"
       aria-label="Voltar ao topo"
       title="Voltar ao topo"
       onClick={() => window.scrollTo({ top: 0 })}
-      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-[#15324b] text-[#e6c141] shadow-lg transition-colors hover:bg-[#e6c141] hover:text-[#15324b] sm:right-8"
+      inert={!visible}
+      className={`fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-[#15324b] text-[#e6c141] shadow-lg transition-[opacity,translate,background-color,color] duration-200 ease-out hover:bg-[#e6c141] hover:text-[#15324b] motion-reduce:translate-y-0 motion-reduce:transition-none sm:right-8 ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+      }`}
     >
       <Icon name="arrow" className="h-5 w-5 -rotate-90" />
     </button>
