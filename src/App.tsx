@@ -1088,8 +1088,9 @@ export default function App() {
         </div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-5 text-[11px] text-white/40 sm:flex-row sm:justify-between sm:px-8">
-            <div className="flex flex-wrap items-baseline gap-x-2">
+            <div className="flex flex-col items-baseline gap-x-2 min-[440px]:flex-row">
               <span>© 2026 Escola Adventista de São Vicente</span>
+              <span aria-hidden="true" className="hidden min-[440px]:inline">|</span>
               <span className="whitespace-nowrap">
                 desenvolvido por{" "}
                 <a
