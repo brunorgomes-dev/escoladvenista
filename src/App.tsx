@@ -646,25 +646,27 @@ export default function App() {
           </div>
         </section>
 
-        <div className="relative z-10 mx-auto -mt-10 max-w-[1240px] px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-5 rounded-[24px] bg-[#15324b] p-7 text-white shadow-[0_22px_70px_rgba(21,50,75,.18)] sm:flex-row sm:items-center sm:p-9">
-            <div className="flex items-start gap-4">
-              <div className="rounded-full bg-white/10 p-3">
-                <Icon name="clock" />
-              </div>
-              <div>
-                <b className="block text-lg">Horários pensados para as famílias</b>
-                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
-                  <span className="text-white/70">Horário regular: das 08h às 16h</span>
-                  <span className="rounded-full bg-[#e6c141]/15 px-3 py-1 font-bold text-[#f4d76d]">
-                    Extensão disponível até às 18h
-                  </span>
+        <div className="relative z-10 -mt-10 bg-[linear-gradient(to_bottom,transparent_2.5rem,white_2.5rem)]">
+          <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div className="flex flex-col justify-between gap-5 rounded-[24px] bg-[#15324b] p-7 text-white shadow-[0_22px_70px_rgba(21,50,75,.18)] sm:flex-row sm:items-center sm:p-9">
+              <div className="flex items-start gap-4">
+                <div className="rounded-full bg-white/10 p-3">
+                  <Icon name="clock" />
+                </div>
+                <div>
+                  <b className="block text-lg">Horários pensados para as famílias</b>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+                    <span className="text-white/70">Horário regular: das 08h às 16h</span>
+                    <span className="rounded-full bg-[#e6c141]/15 px-3 py-1 font-bold text-[#f4d76d]">
+                      Extensão disponível até às 18h
+                    </span>
+                  </div>
                 </div>
               </div>
+              <a href="#contactos" className="shrink-0 text-sm font-bold text-[#e6c141]">
+                Falar com a secretaria →
+              </a>
             </div>
-            <a href="#contactos" className="shrink-0 text-sm font-bold text-[#e6c141]">
-              Falar com a secretaria →
-            </a>
           </div>
         </div>
 
