@@ -411,6 +411,8 @@ export default function App() {
             <a
               className="flex items-center gap-2 transition hover:text-[#e6c141]"
               href="tel:+2382324548"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <Icon name="phone" className="h-4 w-4" /> 232 45 48
             </a>
@@ -788,6 +790,8 @@ export default function App() {
                     <a
                       className="font-bold text-[#0877a8]"
                       href="mailto:escolaadventista.sv@gmail.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       escolaadventista.sv@gmail.com
                     </a>{" "}
@@ -922,6 +926,8 @@ export default function App() {
               </p>
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Avenida+5+de+Julho+Praça+Nova+Mindelo+Cabo+Verde"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#15324b]"
               >
                 <Icon name="location" /> Ver no mapa
@@ -929,6 +935,8 @@ export default function App() {
               <div className="mt-12 grid gap-3 text-sm sm:grid-cols-2">
                 <a
                   href="tel:+2382324548"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-2xl bg-white/8 p-5 transition hover:bg-white/14"
                 >
                   <Icon name="phone" className="mb-3 h-5 w-5 text-[#e6c141]" />
@@ -937,6 +945,8 @@ export default function App() {
                 </a>
                 <a
                   href="mailto:escolaadventista.sv@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="rounded-2xl bg-white/8 p-5 transition hover:bg-white/14"
                 >
                   <Icon name="mail" className="mb-3 h-5 w-5 text-[#e6c141]" />
@@ -986,6 +996,8 @@ export default function App() {
                   </div>
                   <a
                     href="tel:+2382324548"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e6c141] text-[#15324b] shadow-sm transition hover:bg-[#15324b] hover:text-white"
                     aria-label="Ligar para a secretaria"
                   >
@@ -1068,8 +1080,8 @@ export default function App() {
           <div>
             <b className="text-sm">Contacto</b>
             <div className="mt-4 flex flex-col gap-3 text-xs text-white/55">
-              <a href="tel:+2382324548">232 45 48</a>
-              <a href="mailto:escolaadventista.sv@gmail.com">escolaadventista.sv@gmail.com</a>
+              <a href="tel:+2382324548" target="_blank" rel="noopener noreferrer">232 45 48</a>
+              <a href="mailto:escolaadventista.sv@gmail.com" target="_blank" rel="noopener noreferrer">escolaadventista.sv@gmail.com</a>
               <span>Praça Nova, Mindelo</span>
             </div>
           </div>
