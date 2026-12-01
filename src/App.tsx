@@ -154,8 +154,6 @@ function Icon({
     | "check"
     | "clock"
     | "heart"
-    | "eye"
-    | "mission"
     | "location"
     | "mail"
     | "menu"
@@ -191,19 +189,6 @@ function Icon({
     ),
     heart: (
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-    ),
-    eye: (
-      <>
-        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-        <circle cx="12" cy="12" r="3" />
-      </>
-    ),
-    mission: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="4" />
-        <path d="m12 12 6-6M18 6h-4m4 0v4" />
-      </>
     ),
     location: (
       <>
@@ -636,7 +621,7 @@ export default function App() {
               {levels.map((level) => (
                 <article
                   key={level.title}
-                  className="group flex flex-col rounded-[28px] bg-white p-7 shadow-[0_8px_30px_rgba(21,50,75,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(21,50,75,.11)] sm:p-9"
+                  className="group rounded-[28px] bg-white p-7 shadow-[0_8px_30px_rgba(21,50,75,.06)] transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(21,50,75,.11)] sm:p-8"
                 >
                   <div className="flex items-center justify-between">
                     <span
@@ -651,8 +636,8 @@ export default function App() {
                       style={{ objectPosition: level.imagePosition }}
                     />
                   </div>
-                  <h3 className="mt-7 text-2xl font-extrabold">{level.title}</h3>
-                  <p className="mt-4 flex-1 text-sm leading-7 text-[#6d7c87]">{level.text}</p>
+                  <h3 className="mt-6 text-2xl font-extrabold">{level.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#6d7c87]">{level.text}</p>
                 </article>
               ))}
             </div>
@@ -667,12 +652,12 @@ export default function App() {
               </div>
               <div>
                 <b className="block text-lg">Horários pensados para as famílias</b>
-                <p className="mt-1 text-sm leading-6 text-white/70">
-                  Horário regular: 08h às 16h
-                  <span className="block font-semibold text-[#e6c141]">
-                    Possibilidade de extensão até às 18h
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+                  <span className="text-white/70">Horário regular: das 08h às 16h</span>
+                  <span className="rounded-full bg-[#e6c141]/15 px-3 py-1 font-bold text-[#f4d76d]">
+                    Extensão disponível até às 18h
                   </span>
-                </p>
+                </div>
               </div>
             </div>
             <a href="#contactos" className="shrink-0 text-sm font-bold text-[#e6c141]">
@@ -681,54 +666,56 @@ export default function App() {
           </div>
         </div>
 
-        <section
-          id="valores"
-          aria-labelledby="valores-title"
-          className="bg-white py-20 sm:py-24"
-        >
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <div className="max-w-2xl">
-              <p className="eyebrow">A nossa filosofia</p>
-              <h2 id="valores-title" className="section-title">
-                Educar para a vida, com propósito.
-              </h2>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-[#62737f] sm:text-base">
-                Cada criança tem potencial para crescer por inteiro. É essa convicção que orienta o
-                nosso trabalho em São Vicente.
+        <section className="relative overflow-hidden bg-white pb-28 pt-32">
+          <div
+            className="absolute -right-32 top-8 h-80 w-80 rounded-full bg-[#0877a8]/5"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -left-24 bottom-0 h-56 w-56 rounded-full bg-[#e6c141]/10"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="eyebrow">A essência da nossa educação</p>
+              <h2 className="section-title mx-auto">Conhecimento, caráter e propósito.</h2>
+              <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#62737f]">
+                Educamos cada criança por inteiro, unindo aprendizagem, cuidado e fé para que cresça
+                preparada para fazer a diferença.
               </p>
             </div>
-
-            <div className="mt-12 grid border-t border-[#dfe5e9] md:grid-cols-3">
-              <article className="border-t border-[#dfe5e9] py-7 first:border-t-0 md:border-l md:border-t-0 md:px-7 md:py-2 md:first:border-l-0 md:first:pl-0 md:last:pr-0">
-                <span className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-[#edf6fa] text-[#0877a8]">
-                  <Icon name="mission" className="h-6 w-6" />
-                </span>
-                <h3 className="text-xl font-extrabold">Missão</h3>
-                <p className="mt-3 text-sm leading-7 text-[#6d7c87]">
-                  Promover uma educação integral, alicerçada em princípios cristãos, que desenvolva
-                  cada aluno nas dimensões intelectual, física, social e espiritual.
-                </p>
-              </article>
-              <article className="border-t border-[#dfe5e9] py-7 md:border-l md:border-t-0 md:px-7 md:py-2">
-                <span className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-[#fff8de] text-[#916c00]">
-                  <Icon name="eye" className="h-6 w-6" />
-                </span>
-                <h3 className="text-xl font-extrabold">Visão</h3>
-                <p className="mt-3 text-sm leading-7 text-[#6d7c87]">
-                  Formar pessoas de conhecimento e carácter, responsáveis e cheias de propósito,
-                  capazes de contribuir para uma sociedade mais justa e solidária.
-                </p>
-              </article>
-              <article className="border-t border-[#dfe5e9] py-7 md:border-l md:border-t-0 md:px-7 md:py-2">
-                <span className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-[#e9f5ec] text-[#26763a]">
-                  <Icon name="heart" className="h-6 w-6" />
-                </span>
-                <h3 className="text-xl font-extrabold">Princípios</h3>
-                <p className="mt-3 text-sm leading-7 text-[#6d7c87]">
-                  Vivemos o amor, o respeito, a excelência, a responsabilidade, a solidariedade, a
-                  fé e o serviço ao próximo, dentro e fora da sala de aula.
-                </p>
-              </article>
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {[
+                {
+                  label: "Missão",
+                  icon: "heart" as const,
+                  text: "Promover uma educação integral, fundamentada em princípios cristãos, que desenvolva de forma equilibrada as dimensões intelectual, física, social e espiritual de cada aluno.",
+                  accent: "bg-[#e7f5fb] text-[#0877a8]",
+                },
+                {
+                  label: "Visão",
+                  icon: "spark" as const,
+                  text: "Formar pessoas preparadas para transformar positivamente a sociedade, aliando conhecimento, caráter, responsabilidade e um claro sentido de propósito.",
+                  accent: "bg-[#fff5d6] text-[#916c00]",
+                },
+                {
+                  label: "Princípios",
+                  icon: "book" as const,
+                  text: "Vivemos o amor, o respeito, a excelência, a responsabilidade, a solidariedade, a fé e o serviço ao próximo em cada experiência de aprendizagem.",
+                  accent: "bg-[#e9f5ec] text-[#26763a]",
+                },
+              ].map((item) => (
+                <article
+                  key={item.label}
+                  className="rounded-[28px] border border-[#e1e7ea] bg-[#f9fafb] p-7 sm:p-8"
+                >
+                  <div className={`grid h-12 w-12 place-items-center rounded-2xl ${item.accent}`}>
+                    <Icon name={item.icon} className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-6 text-xl font-extrabold">{item.label}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#657681]">{item.text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -924,8 +911,8 @@ export default function App() {
         </section>
 
         <section id="contactos" className="bg-[#f7f8fa] py-24">
-          <div className="mx-auto grid max-w-[1240px] gap-8 px-5 sm:px-8 lg:grid-cols-[1.15fr_.85fr]">
-            <div className="overflow-hidden rounded-[30px] bg-[#15324b] p-8 text-white sm:p-12">
+          <div className="mx-auto grid max-w-[1240px] items-stretch gap-8 px-5 sm:px-8 lg:grid-cols-[1.15fr_.85fr]">
+            <div className="h-full overflow-hidden rounded-[30px] bg-[#15324b] p-8 text-white sm:p-12">
               <p className="eyebrow text-[#e6c141]">Onde estamos</p>
               <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">No coração de Mindelo.</h2>
               <p className="mt-5 max-w-lg text-sm leading-7 text-white/65">
@@ -960,7 +947,7 @@ export default function App() {
                 </a>
               </div>
             </div>
-            <div className="rounded-[30px] border border-[#dce3e7] bg-white p-8 sm:p-10">
+            <div className="flex h-full flex-col rounded-[30px] border border-[#dce3e7] bg-white p-8 sm:p-10">
               <p className="eyebrow">Atendimento</p>
               <h3 className="mt-3 text-2xl font-extrabold">Estamos à sua espera.</h3>
               <div className="mt-8 space-y-7">
@@ -982,19 +969,27 @@ export default function App() {
                     <p className="mt-1 text-sm leading-6 text-[#6c7b86]">
                       Período da manhã ou tarde
                       <br />
-                      Regime único: 8h às 16h / 18h
+                      Horário regular: 8h às 16h
+                      <br />
+                      <span className="font-bold text-[#0877a8]">
+                        Extensão disponível até às 18h
+                      </span>
                     </p>
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#fff8de] p-5 text-sm leading-6 text-[#705900]">
-                  <b>Prefere conversar?</b>
-                  <br />
-                  Ligue para a secretaria e agende uma visita.
+                <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#fff8de] p-5 text-sm leading-6 text-[#705900]">
+                  <div className="min-w-0">
+                    <b className="block">Prefere conversar?</b>
+                    <p className="mt-1">
+                      Ligue para a secretaria e agende uma visita.
+                    </p>
+                  </div>
                   <a
                     href="tel:+2382324548"
-                    className="mt-4 flex w-fit items-center gap-2 rounded-full bg-[#e6c141] px-5 py-2.5 text-xs font-extrabold text-[#15324b] transition hover:bg-[#15324b] hover:text-white"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e6c141] text-[#15324b] shadow-sm transition hover:bg-[#15324b] hover:text-white"
+                    aria-label="Ligar para a secretaria"
                   >
-                    <Icon name="phone" className="h-4 w-4" /> Ligar para 232 45 48
+                    <Icon name="phone" className="h-5 w-5" />
                   </a>
                 </div>
               </div>
@@ -1002,56 +997,45 @@ export default function App() {
           </div>
         </section>
 
-        <section
-          aria-labelledby="clube-title"
-          className="bg-[#edf2f5] px-5 py-16 sm:px-8 sm:py-20"
-        >
-          <div className="mx-auto grid max-w-[1240px] overflow-hidden rounded-[32px] bg-[#15324b] shadow-[0_24px_70px_rgba(21,50,75,.16)] lg:grid-cols-[1fr_.95fr]">
-            <div className="relative min-h-[280px] sm:min-h-[380px] lg:min-h-[500px]">
-              <img
-                src="/assets/hero-school.jpg"
-                alt="Dois alunos partilham um momento no pátio da escola"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d273d]/75 via-transparent to-transparent" />
-              <p className="absolute bottom-6 left-6 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold text-[#15324b] sm:bottom-8 sm:left-8">
-                Novas experiências para crescer e aprender
-              </p>
-            </div>
-
-            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-              <div className="flex items-center gap-4">
-                <span className="grid h-[88px] w-[88px] shrink-0 place-items-center rounded-2xl bg-white p-1.5 sm:h-24 sm:w-24">
-                  <img
-                    src="/assets/emblema-clube-aventureiros.png"
-                    alt="Emblema do Clube de Aventureiros"
-                    loading="lazy"
-                    className="h-full w-full object-contain"
-                  />
-                </span>
-                <p className="max-w-[12rem] text-sm font-extrabold leading-5 text-[#e6c141]">
-                  Uma novidade para a nossa comunidade escolar
-                </p>
+        <section className="bg-white px-5 pb-24 pt-4 sm:px-8 sm:pb-28">
+          <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-[#0c4168] px-6 py-10 text-white shadow-[0_24px_70px_rgba(21,50,75,.18)] sm:px-10 sm:py-12 lg:px-16">
+            <div
+              className="absolute inset-0 opacity-30"
+              aria-hidden="true"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 80% 15%, rgba(230,193,65,.8) 0 2px, transparent 3px), radial-gradient(circle at 12% 80%, rgba(255,255,255,.6) 0 1px, transparent 2px)",
+                backgroundSize: "54px 54px, 38px 38px",
+              }}
+            />
+            <div
+              className="absolute -bottom-32 -left-16 h-64 w-[65%] rotate-6 rounded-[50%] bg-[#0c7953]/70"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -bottom-40 right-[-8%] h-72 w-[70%] -rotate-6 rounded-[50%] bg-[#15916a]/60"
+              aria-hidden="true"
+            />
+            <div className="relative grid items-center gap-9 lg:grid-cols-[.68fr_1.32fr] lg:gap-14">
+              <div className="mx-auto w-full max-w-[310px] rounded-[28px] bg-white/95 p-5 shadow-2xl sm:p-7">
+                <img
+                  src="/assets/clube-aventureiros.png"
+                  alt="Logo oficial do Clube de Aventureiros"
+                  className="h-auto w-full"
+                />
               </div>
-              <h2
-                id="clube-title"
-                className="mt-7 text-4xl font-extrabold leading-[1.05] tracking-[-.04em] text-white sm:text-5xl"
-              >
-                Uma nova aventura está chegando!
-              </h2>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
-                Em breve, iremos abrir as inscrições do Clube de Aventureiros diretamente na nossa
-                escola. Prepare-se para viver novas experiências, desenvolver habilidades, fazer
-                amizades e aprender valores que levará para a vida toda!
-              </p>
-              <div
-                className="mt-7 flex flex-wrap gap-2 text-xs font-bold text-white/80"
-                aria-label="Valores do Clube de Aventureiros"
-              >
-                <span className="rounded-full bg-white/10 px-3 py-2">Natureza</span>
-                <span className="rounded-full bg-white/10 px-3 py-2">Amizade</span>
-                <span className="rounded-full bg-white/10 px-3 py-2">Descoberta</span>
+              <div>
+                <span className="inline-flex rounded-full border border-[#e6c141]/40 bg-[#e6c141]/15 px-4 py-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#f5d96d]">
+                  Em breve na nossa escola
+                </span>
+                <h2 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-[-.04em] sm:text-5xl">
+                  Uma nova aventura está chegando!
+                </h2>
+                <p className="mt-6 max-w-2xl text-base leading-8 text-white/75">
+                  Em breve, iremos abrir as inscrições do Clube de Aventureiros diretamente na nossa
+                  escola. Prepare-se para viver novas experiências, desenvolver habilidades, fazer
+                  amizades e aprender valores que levará para a vida toda!
+                </p>
               </div>
             </div>
           </div>
