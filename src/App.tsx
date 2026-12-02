@@ -691,13 +691,15 @@ export default function App() {
 
         <div className="relative z-10 -mt-10 bg-[linear-gradient(to_bottom,transparent_2.5rem,white_2.5rem)]">
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <div className="flex flex-col justify-between gap-5 rounded-[24px] bg-[#15324b] p-7 text-white shadow-[0_22px_70px_rgba(21,50,75,.18)] sm:flex-row sm:items-center sm:p-9">
-              <div className="flex items-start gap-4">
-                <div className="rounded-full bg-white/10 p-3">
+            <div className="flex flex-col justify-between gap-5 rounded-[24px] bg-[#15324b] p-5 text-white shadow-[0_22px_70px_rgba(21,50,75,.18)] sm:flex-row sm:items-center sm:p-9">
+              <div className="flex items-center gap-4 sm:items-start">
+                <div className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 sm:size-11">
                   <Icon name="clock" />
                 </div>
-                <div>
-                  <b className="block text-lg">Horários pensados para as famílias</b>
+                <div className="min-w-0">
+                  <b className="block text-lg leading-tight sm:leading-normal">
+                    Horários pensados para as famílias
+                  </b>
                   <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
                     <span className="text-white/70">Horário regular: das 08h às 16h</span>
                     <span className="rounded-full bg-[#e6c141]/15 px-3 py-1 font-bold text-[#f4d76d]">
@@ -706,10 +708,16 @@ export default function App() {
                   </div>
                 </div>
               </div>
-              <a href="#contactos" className="shrink-0 text-sm font-bold text-[#e6c141]">
+              <a href="#contactos" className="hidden shrink-0 text-sm font-bold text-[#e6c141] sm:block">
                 Falar com a secretaria →
               </a>
             </div>
+            <a
+              href="#contactos"
+              className="relative mt-3 ml-5 inline-flex min-h-11 items-center text-sm font-bold text-[#0877a8] hover:underline sm:hidden"
+            >
+              Falar com a secretaria →
+            </a>
           </div>
         </div>
 
