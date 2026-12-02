@@ -7,7 +7,7 @@ const levels = [
     title: "Creche",
     text: "Cuidado atento, afeto e estímulos adequados para cada descoberta nos primeiros anos de vida.",
     color: "bg-[#e7f5fb] text-[#0877a8]",
-    image: "/assets/banner_escolaadventista4.png",
+    image: "/assets/banner_escolaadventista1.png",
     imagePosition: "50% 22%",
   },
   {
@@ -15,7 +15,7 @@ const levels = [
     title: "Pré-escolar",
     text: "Experiências lúdicas que desenvolvem autonomia, linguagem, criatividade e convivência.",
     color: "bg-[#fff5d6] text-[#916c00]",
-    image: "/assets/banner_escolaadventista1.png",
+    image: "/assets/banner_escolaadventista4.png",
     imagePosition: "50% 18%",
   },
   {
@@ -51,7 +51,7 @@ const articles = [
     summary:
       "Saiba o que observar para fazer uma escolha consciente, alinhada às necessidades do seu filho e aos valores da sua família.",
     image: "/assets/blog-escolher-escola.png",
-    imageAlt: "Professora e alunos participando de uma aula",
+    imageAlt: "Professora e alunos durante uma aula na Escola Adventista do Mindelo",
     introduction: [
       "Depois de casa, a escola é o ambiente mais presente na rotina de uma criança. A sua importância vai muito além da transmissão de conhecimentos: ela participa na formação do caráter, das relações e da maneira como cada aluno compreende o mundo.",
       "Por isso, antes de escolher, faça uma lista do que a sua família considera indispensável. Visite as instituições, converse com a equipa e observe como cada proposta responde às necessidades reais do seu filho.",
@@ -114,8 +114,8 @@ const articles = [
     title: "Família e escola: uma parceria que transforma",
     summary:
       "A proximidade entre educadores e encarregados de educação fortalece a aprendizagem e o desenvolvimento infantil.",
-    image: "/assets/classroom.jpg",
-    imageAlt: "Sala de aula preparada para receber os alunos",
+    image: "/assets/blog-familia-e-escola.png",
+    imageAlt: "Alunos e professora durante uma aula na Escola Adventista do Mindelo",
     introduction: [
       "A criança aprende melhor quando percebe que família e escola caminham na mesma direção. Uma relação próxima cria segurança, facilita a identificação de necessidades e torna cada conquista ainda mais significativa.",
       "Essa parceria é construída com escuta, respeito e comunicação frequente — não apenas quando surge uma dificuldade, mas durante todo o percurso escolar.",
@@ -607,9 +607,9 @@ export default function App() {
           <div className="relative">
             <div className="overflow-hidden rounded-[32px]">
               <img
-                src="/assets/classroom.jpg"
-                alt="Sala de aula acolhedora e iluminada"
-                className="aspect-[4/4.5] w-full object-cover lg:aspect-[4/4.2]"
+                src="/assets/nossa-historia-escola-adventista.png"
+                alt="Alunos de uniforme azul durante uma aula na Escola Adventista do Mindelo"
+                className="aspect-[4/4.5] w-full object-cover object-[68%_center] lg:aspect-[4/4.2]"
               />
             </div>
             <div className="absolute -bottom-7 -right-2 max-w-52 rounded-[24px] bg-[#e6c141] p-6 shadow-xl sm:right-[-24px]">
