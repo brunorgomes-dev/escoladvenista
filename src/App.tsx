@@ -791,8 +791,15 @@ export default function App() {
           </div>
         </section>
 
-        <section id="matricula" className="bg-[#0877a8] py-24 text-white">
-          <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+        <section id="matricula" className="relative overflow-hidden bg-[#0877a8] py-24 text-white">
+          <img
+            src="/assets/escola-adventista-francisco-cordas.jpeg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.08]"
+          />
+          <div className="relative mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
             <div>
               <p className="mb-4 text-xs font-extrabold uppercase tracking-[.2em] text-[#e6c141]">
                 Matrículas 2026
