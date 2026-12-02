@@ -29,10 +29,10 @@ const levels = [
 ];
 
 const banners = [
-  { src: "/assets/banner_escolaadventista1.png", alt: "Aluno de uniforme na campanha dos 72 anos da Educação Adventista: Valores pra Vida" },
-  { src: "/assets/banner_escolaadventista2.png", alt: "Aluna de uniforme na campanha dos 72 anos da Educação Adventista: Valores pra Vida" },
-  { src: "/assets/banner_escolaadventista3.png", alt: "Aluno de uniforme na campanha dos 72 anos da Educação Adventista: Valores pra Vida" },
-  { src: "/assets/banner_escolaadventista4.png", alt: "Aluna de uniforme na campanha dos 72 anos da Educação Adventista: Valores pra Vida" },
+  { src: "/assets/banner_escolaadventista1.png", mobileSrc: "/assets/banner_escolaadventista_mobile1.png", alt: "Aluno de uniforme na campanha dos 72 anos da Educação Adventista: Valores pra Vida" },
+  { src: "/assets/banner_escolaadventista2.png", mobileSrc: "/assets/banner_escolaadventista_mobile2.png", alt: "Aluna de uniforme na campanha dos 72 anos da Educação Adventista: Valores pra Vida" },
+  { src: "/assets/banner_escolaadventista3.png", mobileSrc: "/assets/banner_escolaadventista_mobile3.png", alt: "Aluno de uniforme na campanha dos 72 anos da Educação Adventista: Valores pra Vida" },
+  { src: "/assets/banner_escolaadventista4.png", mobileSrc: "/assets/banner_escolaadventista_mobile4.png", alt: "Aluna de uniforme na campanha dos 72 anos da Educação Adventista: Valores pra Vida" },
 ];
 
 const activities = [
@@ -541,21 +541,23 @@ export default function App() {
       <main>
         <section id="inicio" className="relative overflow-hidden bg-[#f7a91b] pt-[118px]">
           <div
-            className="relative aspect-[1672/941] w-full"
+            className="relative aspect-[1108/1419] w-full sm:aspect-[1672/941]"
             aria-roledescription="carrossel"
             aria-label="Campanha Educação Adventista"
           >
             {banners.map((banner, index) => (
-              <img
-                key={banner.src}
-                src={banner.src}
-                alt={banner.alt}
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-                  currentSlide === index ? "opacity-100" : "pointer-events-none opacity-0"
-                }`}
-                aria-hidden={currentSlide !== index}
-                loading={index === 0 ? "eager" : "lazy"}
-              />
+              <picture key={banner.src}>
+                <source media="(width < 40rem)" srcSet={banner.mobileSrc} />
+                <img
+                  src={banner.src}
+                  alt={banner.alt}
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                    currentSlide === index ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                  aria-hidden={currentSlide !== index}
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
+              </picture>
             ))}
             <button
               type="button"
