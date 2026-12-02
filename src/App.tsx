@@ -84,8 +84,8 @@ const articles = [
     title: "Educação integral: corpo, mente e espírito",
     summary:
       "Entenda como a filosofia Adventista procura desenvolver cada criança de forma equilibrada e com propósito.",
-    image: "/assets/hero-school.jpg",
-    imageAlt: "Crianças aprendendo juntas em ambiente escolar",
+    image: "/assets/blog-educacao-integral.png",
+    imageAlt: "Dois alunos com o uniforme azul da Educação Adventista",
     introduction: [
       "Educar é olhar para a criança por inteiro. A aprendizagem académica é essencial, mas torna-se ainda mais significativa quando caminha ao lado do cuidado com a saúde, das relações, dos valores e da espiritualidade.",
       "Na Educação Adventista, esta visão integral orienta experiências que ajudam cada aluno a conhecer, refletir, agir e conviver de maneira responsável.",
