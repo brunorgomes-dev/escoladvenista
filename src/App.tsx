@@ -585,9 +585,9 @@ export default function App() {
             ].map(([number, label], i) => (
               <div
                 key={label}
-                className={`flex flex-col items-start gap-1 px-7 py-6 sm:flex-row sm:items-center sm:gap-4 ${i ? "border-t border-[#e6e9ec] md:border-l md:border-t-0" : ""}`}
+                className={`grid grid-cols-[7.75rem_minmax(0,1fr)] items-center gap-x-3 px-4 py-3 sm:flex sm:gap-4 sm:px-7 sm:py-6 ${i ? "border-t border-[#e6e9ec] md:border-l md:border-t-0" : ""}`}
               >
-                <strong className="text-2xl font-extrabold text-[#0877a8] sm:text-3xl">
+                <strong className="text-right text-2xl font-extrabold tabular-nums text-[#0877a8] sm:text-left sm:text-3xl sm:normal-nums">
                   {number}
                 </strong>
                 <span className="text-xs font-semibold leading-5 text-[#5f7180] sm:max-w-32">
@@ -1109,14 +1109,14 @@ export default function App() {
                   className="h-auto w-full"
                 />
               </div>
-              <div>
+              <div className="text-center lg:text-left">
                 <span className="inline-flex rounded-full border border-[#e6c141]/40 bg-[#e6c141]/15 px-4 py-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#f5d96d]">
                   Em breve na nossa escola
                 </span>
-                <h2 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-[-.04em] sm:text-5xl">
+                <h2 className="mt-5 text-balance text-4xl font-extrabold leading-[1.08] tracking-[-.04em] sm:text-5xl lg:text-wrap">
                   Uma nova aventura está chegando!
                 </h2>
-                <p className="mt-6 max-w-2xl text-base leading-8 text-white/75">
+                <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/75 lg:mx-0">
                   Em breve, iremos abrir as inscrições do Clube de Aventureiros diretamente na nossa
                   escola. Prepare-se para viver novas experiências, desenvolver habilidades, fazer
                   amizades e aprender valores que levará para a vida toda!
