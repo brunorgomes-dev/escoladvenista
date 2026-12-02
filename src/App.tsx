@@ -573,20 +573,6 @@ export default function App() {
             >
               <Icon name="arrow" className="h-5 w-5" />
             </button>
-            <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2 sm:bottom-6">
-              {banners.map((banner, index) => (
-                <button
-                  key={banner.src}
-                  type="button"
-                  onClick={() => setCurrentSlide(index)}
-                  className={`h-2.5 rounded-full shadow-sm transition-all ${
-                    currentSlide === index ? "w-8 bg-white" : "w-2.5 bg-white/55 hover:bg-white"
-                  }`}
-                  aria-label={`Ver banner ${index + 1}`}
-                  aria-current={currentSlide === index ? "true" : undefined}
-                />
-              ))}
-            </div>
           </div>
         </section>
 
