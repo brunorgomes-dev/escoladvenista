@@ -602,7 +602,7 @@ export default function App() {
 
         <section
           id="sobre"
-          className="mx-auto grid max-w-[1240px] gap-14 px-5 py-28 sm:px-8 lg:grid-cols-[.92fr_1.08fr] lg:items-center"
+          className="mx-auto grid max-w-[1240px] gap-14 px-5 pb-28 pt-9 sm:px-8 sm:pt-28 lg:grid-cols-[.92fr_1.08fr] lg:items-center"
         >
           <div className="relative">
             <div className="overflow-hidden rounded-[32px]">
