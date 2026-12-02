@@ -26,7 +26,7 @@ export default async function handler(request, response) {
     const result = await verification.json();
     const valid = result.success === true
       && result.action === "pre_inscricao"
-      && result.hostname === "escoladvenista.vercel.app";
+      && ["escoladventista.vercel.app", "escoladvenista.vercel.app"].includes(result.hostname);
     return response.status(valid ? 200 : 403).json({ valid });
   } catch {
     return response.status(503).json({ valid: false });
