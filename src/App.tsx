@@ -541,7 +541,7 @@ export default function App() {
       <main>
         <section id="inicio" className="relative overflow-hidden bg-[#f7a91b] pt-[118px]">
           <div
-            className="relative mx-auto aspect-[1672/941] w-full max-w-[1280px]"
+            className="relative aspect-[1672/941] w-full"
             aria-roledescription="carrossel"
             aria-label="Campanha Educação Adventista"
           >
@@ -550,7 +550,7 @@ export default function App() {
                 key={banner.src}
                 src={banner.src}
                 alt={banner.alt}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
                   currentSlide === index ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
                 aria-hidden={currentSlide !== index}
