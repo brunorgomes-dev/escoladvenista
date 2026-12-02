@@ -541,7 +541,7 @@ export default function App() {
       <main>
         <section id="inicio" className="relative overflow-hidden bg-[#f7a91b] pt-[118px]">
           <div
-            className="relative mx-auto aspect-[1672/941] w-full max-w-[min(1000px,103svh)]"
+            className="relative mx-auto aspect-[1672/941] w-full max-w-[1280px]"
             aria-roledescription="carrossel"
             aria-label="Campanha Educação Adventista"
           >
