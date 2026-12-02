@@ -541,7 +541,7 @@ export default function App() {
       <main>
         <section id="inicio" className="relative overflow-hidden bg-[#f7a91b] pt-[118px]">
           <div
-            className="relative aspect-[1108/1419] w-full sm:aspect-[1672/941]"
+            className="relative h-[calc(100svh-118px)] w-full sm:h-auto sm:aspect-[1672/941]"
             aria-roledescription="carrossel"
             aria-label="Campanha Educação Adventista"
           >
@@ -578,7 +578,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="relative z-10 mx-auto -mt-7 max-w-[1240px] px-5 sm:px-8">
+        <section className="relative z-10 mx-auto mt-9 max-w-[1240px] px-5 sm:-mt-7 sm:px-8">
           <div className="grid overflow-hidden rounded-[24px] bg-white shadow-[0_22px_70px_rgba(21,50,75,.16)] md:grid-cols-3">
             {[
               ["2", "unidades em Cabo Verde"],
