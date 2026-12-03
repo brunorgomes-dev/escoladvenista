@@ -139,6 +139,77 @@ const articles = [
   },
 ];
 
+const projects = [
+  {
+    slug: "viver-bem",
+    category: "Saúde e bem-estar",
+    readTime: "2 minutos",
+    title: "Projeto Viver Bem",
+    summary: "Uma iniciativa da Educação Adventista que incentiva hábitos saudáveis, boas relações e o cuidado com a pessoa por inteiro.",
+    image: "/assets/projeto-viver-bem.png",
+    imageAlt: "Arte do PMDE com o texto Viver bem é sobre um fundo laranja e amarelo",
+    introduction: [
+      "O Projeto Viver Bem leva às turmas da Rede Adventista temas que ajudam os alunos a cuidar de si e dos outros. A proposta parte de uma visão cristã da educação e adapta as conversas às diferentes idades.",
+      "A cada semestre, a rede trabalha assuntos ligados à saúde, à cidadania, à autoestima, à solidariedade e aos relacionamentos. A ideia é ligar o que se aprende na escola às escolhas do dia a dia.",
+    ],
+    sections: [
+      {
+        title: "Saúde e autoestima",
+        text: "Conversar sobre bem-estar ajuda os alunos a reconhecer necessidades do corpo e das emoções e a desenvolver hábitos de cuidado no quotidiano.",
+      },
+      {
+        title: "Convivência e cidadania",
+        text: "O projeto incentiva a empatia, o respeito nas relações e a responsabilidade pelas escolhas que afetam a turma, a família e a comunidade.",
+      },
+      {
+        title: "Formação integral",
+        text: "A aprendizagem académica caminha junto com a formação do caráter. A proposta aproxima conhecimento, fé e cuidado com o próximo.",
+      },
+    ],
+    conclusion: "Que hábito de cuidado podemos praticar esta semana em casa ou na escola?",
+  },
+  {
+    slug: "quebrando-o-silencio",
+    category: "Proteção e comunidade",
+    readTime: "2 minutos",
+    title: "Quebrando o Silêncio",
+    summary: "Uma campanha da Igreja Adventista do Sétimo Dia para prevenir o abuso e a violência doméstica e incentivar a procura de apoio.",
+    image: "/assets/projeto-quebrando-o-silencio.webp",
+    imageAlt: "Mulher idosa sentada no sofá segurando um porta-retrato",
+    introduction: [
+      "Quebrando o Silêncio é uma iniciativa educativa da Igreja Adventista do Sétimo Dia. Desenvolvida na América do Sul desde 2002, faz parte do movimento global End it Now.",
+      "A campanha acontece ao longo do ano, com um marco anual em agosto. Inclui palestras, encontros e materiais para diferentes idades, com informação sobre prevenção e formas de procurar apoio.",
+    ],
+    sections: [
+      {
+        title: "Reconhecer sinais de violência",
+        text: "A campanha chama a atenção para o abuso e para a vulnerabilidade de grupos como crianças, mulheres, pessoas idosas e pessoas com deficiência. Conversar sobre o tema ajuda a reconhecer situações que precisam de atenção.",
+      },
+      {
+        title: "Orientar famílias e educadores",
+        text: "Os materiais ajudam famílias e escolas a falar sobre direitos, oferecer escuta e orientar quem sofre violência a procurar os serviços de apoio e as autoridades competentes.",
+      },
+      {
+        title: "Fortalecer relações de respeito",
+        text: "A iniciativa incentiva relações familiares baseadas no amor, na responsabilidade e no respeito. A edição de 2026 dá atenção à violência contra pessoas idosas.",
+      },
+    ],
+    conclusion: "Quem partilha uma situação de abuso precisa ser ouvido com respeito e apoiado para procurar ajuda.",
+  },
+];
+
+const postSections = [
+  { basePath: "/noticias", homeAnchor: "#blog", backLabel: "Voltar às notícias", posts: articles },
+  { basePath: "/projetos", homeAnchor: "#projetos-da-rede", backLabel: "Voltar aos projetos", posts: projects },
+];
+
+function findPost(path: string) {
+  for (const section of postSections) {
+    const article = section.posts.find((post) => `${section.basePath}/${post.slug}` === path);
+    if (article) return { article, section };
+  }
+}
+
 function Icon({
   name,
   className = "h-5 w-5",
@@ -264,11 +335,71 @@ function BackToTop() {
 }
 
 
+function PostGrid({
+  section: { posts, basePath },
+  onNavigate,
+}: {
+  section: (typeof postSections)[number];
+  onNavigate: (path: string) => void;
+}) {
+  return (
+    <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((article) => {
+        const path = `${basePath}/${article.slug}`;
+        return (
+          <article
+            key={article.slug}
+            className="group flex overflow-hidden rounded-[26px] border border-[#dce3e7] bg-[#f7f8fa] transition hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(21,50,75,.12)]"
+          >
+            <a
+              href={path}
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate(path);
+              }}
+              className="flex w-full flex-col"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src={article.image}
+                  alt={article.imageAlt}
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                />
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0877a8] shadow-sm">
+                  {article.category}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <span className="text-[11px] font-bold text-[#82909a]">
+                  Leitura de {article.readTime}
+                </span>
+                <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-[-.02em]">
+                  {article.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-[#667782]">{article.summary}</p>
+                <span className="mt-6 inline-flex items-center gap-2 border-t border-[#dce3e7] pt-5 text-sm font-extrabold text-[#0877a8]">
+                  Ler artigo{" "}
+                  <Icon
+                    name="arrow"
+                    className="h-4 w-4 transition group-hover:translate-x-1"
+                  />
+                </span>
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
 function ArticlePage({
   article,
+  section,
   onNavigateHome,
 }: {
   article: (typeof articles)[number];
+  section: (typeof postSections)[number];
   onNavigateHome: (hash?: string) => void;
 }) {
   return (
@@ -289,14 +420,14 @@ function ArticlePage({
             />
           </a>
           <a
-            href="/#blog"
+            href={`/${section.homeAnchor}`}
             onClick={(event) => {
               event.preventDefault();
-              onNavigateHome("#blog");
+              onNavigateHome(section.homeAnchor);
             }}
             className="inline-flex items-center gap-2 text-sm font-bold text-white/80 hover:text-[#e6c141]"
           >
-            <Icon name="arrow" className="h-4 w-4 rotate-180" /> Voltar às notícias
+            <Icon name="arrow" className="h-4 w-4 rotate-180" /> {section.backLabel}
           </a>
         </div>
       </header>
@@ -376,7 +507,7 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
   useEffect(() => {
-    const article = articles.find((item) => `/noticias/${item.slug}` === currentPath);
+    const article = findPost(currentPath)?.article;
     document.title = article
       ? `${article.title} | Escola Adventista de São Vicente`
       : "Escola Adventista de São Vicente | Educar para a Eternidade";
@@ -443,16 +574,15 @@ export default function App() {
     });
   }
 
-  function navigateToArticle(slug: string) {
-    const path = `/noticias/${slug}`;
+  function navigateToArticle(path: string) {
     window.history.pushState({}, "", path);
     setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  const selectedArticle = articles.find((article) => `/noticias/${article.slug}` === currentPath);
-  if (selectedArticle) {
-    return <ArticlePage article={selectedArticle} onNavigateHome={navigateHome} />;
+  const selectedPost = findPost(currentPath);
+  if (selectedPost) {
+    return <ArticlePage {...selectedPost} onNavigateHome={navigateHome} />;
   }
 
   return (
@@ -942,50 +1072,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {articles.map((article) => (
-                <article
-                  key={article.slug}
-                  className="group flex overflow-hidden rounded-[26px] border border-[#dce3e7] bg-[#f7f8fa] transition hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(21,50,75,.12)]"
-                >
-                  <a
-                    href={`/noticias/${article.slug}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      navigateToArticle(article.slug);
-                    }}
-                    className="flex w-full flex-col"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden">
-                      <img
-                        src={article.image}
-                        alt={article.imageAlt}
-                        className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                      />
-                      <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0877a8] shadow-sm">
-                        {article.category}
-                      </span>
-                    </div>
-                    <div className="flex flex-1 flex-col p-6 sm:p-7">
-                      <span className="text-[11px] font-bold text-[#82909a]">
-                        Leitura de {article.readTime}
-                      </span>
-                      <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-[-.02em]">
-                        {article.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-6 text-[#667782]">{article.summary}</p>
-                      <span className="mt-6 inline-flex items-center gap-2 border-t border-[#dce3e7] pt-5 text-sm font-extrabold text-[#0877a8]">
-                        Ler artigo{" "}
-                        <Icon
-                          name="arrow"
-                          className="h-4 w-4 transition group-hover:translate-x-1"
-                        />
-                      </span>
-                    </div>
-                  </a>
-                </article>
-              ))}
-            </div>
+            <PostGrid section={postSections[0]} onNavigate={navigateToArticle} />
           </div>
         </section>
 
@@ -1081,6 +1168,21 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="projetos-da-rede" className="bg-white py-28">
+          <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow">Educação Adventista</p>
+                <h2 className="section-title">Projetos da rede.</h2>
+              </div>
+              <p className="max-w-md text-sm leading-7 text-[#6b7b86]">
+                Iniciativas adventistas que promovem o bem-estar e ajudam a prevenir a violência.
+              </p>
+            </div>
+            <PostGrid section={postSections[1]} onNavigate={navigateToArticle} />
           </div>
         </section>
 

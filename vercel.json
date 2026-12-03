@@ -11,6 +11,14 @@
     {
       "source": "/noticias/familia-e-escola-uma-parceria-que-transforma",
       "destination": "/index.html"
+    },
+    {
+      "source": "/projetos/viver-bem",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projetos/quebrando-o-silencio",
+      "destination": "/index.html"
     }
   ]
 }
