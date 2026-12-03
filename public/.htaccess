@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^noticias/(dicas-para-escolher-a-escola-dos-seus-filhos|educacao-integral-corpo-mente-e-espirito|familia-e-escola-uma-parceria-que-transforma)/?$ index.html [L]
+RewriteRule ^projetos/(viver-bem|quebrando-o-silencio)/?$ index.html [L]

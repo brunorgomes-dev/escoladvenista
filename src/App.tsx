@@ -1,5 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
-import TurnstileWidget from "./TurnstileWidget";
+import { useEffect, useState } from "react";
 
 const levels = [
   {
@@ -204,8 +203,9 @@ const postSections = [
 ];
 
 function findPost(path: string) {
+  const normalizedPath = path.replace(/\/$/, "");
   for (const section of postSections) {
-    const article = section.posts.find((post) => `${section.basePath}/${post.slug}` === path);
+    const article = section.posts.find((post) => `${section.basePath}/${post.slug}` === normalizedPath);
     if (article) return { article, section };
   }
 }
@@ -498,11 +498,6 @@ function ArticlePage({
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState("");
-  const [captchaError, setCaptchaError] = useState("");
-  const [captchaAttempt, setCaptchaAttempt] = useState(0);
-  const [checking, setChecking] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
@@ -525,43 +520,6 @@ export default function App() {
     }, 6000);
     return () => window.clearInterval(timer);
   }, []);
-
-  async function submitInterest(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (checking) return;
-    if (!captchaToken) {
-      setCaptchaError("Aguarde a verificação de segurança ou conclua o desafio apresentado.");
-      return;
-    }
-
-    const data = new FormData(event.currentTarget);
-    setChecking(true);
-    setCaptchaError("");
-    setCaptchaToken("");
-
-    try {
-      const response = await fetch("/api/verify-turnstile", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: captchaToken }),
-      });
-      if (!response.ok || (await response.json()).valid !== true) {
-        throw new Error("Verificação recusada");
-      }
-    } catch {
-      setCaptchaError("Não foi possível confirmar a verificação. Tente novamente.");
-      setCaptchaAttempt((attempt) => attempt + 1);
-      return;
-    } finally {
-      setChecking(false);
-    }
-    const subject = encodeURIComponent("Interesse em matrícula 2026");
-    const body = encodeURIComponent(
-      `Nome do responsável: ${data.get("responsavel")}\nTelefone: ${data.get("telefone")}\nE-mail: ${data.get("email")}\nNome da criança: ${data.get("crianca")}\nNível de interesse: ${data.get("nivel")}`,
-    );
-    setSent(true);
-    window.location.href = `mailto:escolaadventista.sv@gmail.com?subject=${subject}&body=${body}`;
-  }
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -948,12 +906,11 @@ export default function App() {
                 O próximo capítulo começa aqui.
               </h2>
               <p className="mt-6 max-w-lg text-base leading-8 text-white/75">
-                Conte-nos um pouco sobre a sua família. A nossa equipa entrará em contacto para
-                apresentar a escola e orientar cada passo.
+                A nossa equipa está disponível para apresentar a escola e orientar cada passo da matrícula.
               </p>
               <ol className="mt-9 space-y-4 text-sm">
                 {[
-                  "Registe o seu interesse",
+                  "Fale com a secretaria",
                   "Agende uma visita à escola",
                   "Receba apoio na inscrição",
                 ].map((step, i) => (
@@ -966,96 +923,21 @@ export default function App() {
                 ))}
               </ol>
             </div>
-            <form
-              onSubmit={submitInterest}
-              className="rounded-[28px] bg-white p-6 text-[#15324b] shadow-2xl sm:p-9"
-            >
-              {sent ? (
-                <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
-                  <div className="grid h-16 w-16 place-items-center rounded-full bg-[#e5f4e9] text-[#26763a]">
-                    <Icon name="check" className="h-8 w-8" />
-                  </div>
-                  <h3 className="mt-6 text-2xl font-extrabold">Pedido preparado!</h3>
-                  <p className="mt-3 max-w-sm text-sm leading-6 text-[#6b7b86]">
-                    Abrimos o seu programa de e-mail com os dados preenchidos. Basta rever e enviar
-                    para concluir. Se não abriu, escreva para{" "}
-                    <a
-                      className="font-bold text-[#0877a8]"
-                      href="mailto:escolaadventista.sv@gmail.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      escolaadventista.sv@gmail.com
-                    </a>{" "}
-                    ou ligue 232 45 48.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCaptchaError("");
-                      setSent(false);
-                    }}
-                    className="mt-7 text-sm font-bold text-[#0877a8]"
-                  >
-                    Fazer novo registo
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <div className="mb-7">
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#0877a8]">
-                      Pré-inscrição
-                    </span>
-                    <h3 className="mt-2 text-2xl font-extrabold">Vamos conhecer-nos?</h3>
-                  </div>
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <label className="field sm:col-span-2">
-                      Nome do responsável
-                      <input required name="responsavel" placeholder="O seu nome completo" />
-                    </label>
-                    <label className="field">
-                      Telefone
-                      <input required name="telefone" type="tel" placeholder="+238" />
-                    </label>
-                    <label className="field">
-                      E-mail
-                      <input required name="email" type="email" placeholder="nome@email.com" />
-                    </label>
-                    <label className="field">
-                      Nome da criança
-                      <input required name="crianca" placeholder="Nome completo" />
-                    </label>
-                    <label className="field">
-                      Nível de interesse
-                      <select required name="nivel" defaultValue="">
-                        <option value="" disabled>
-                          Selecionar
-                        </option>
-                        <option>Creche</option>
-                        <option>Pré-escolar</option>
-                        <option>Ensino Básico</option>
-                      </select>
-                    </label>
-                  </div>
-                  <TurnstileWidget
-                    key={captchaAttempt}
-                    onToken={setCaptchaToken}
-                    onError={setCaptchaError}
-                  />
-                  {captchaError && (
-                    <p role="alert" className="mt-3 text-sm text-red-700">
-                      {captchaError}
-                    </p>
-                  )}
-                  <button disabled={checking} className="mt-4 disabled:opacity-60 flex w-full items-center justify-center gap-3 rounded-full bg-[#e6c141] px-6 py-4 text-sm font-extrabold transition hover:bg-[#15324b] hover:text-white">
-                    {checking ? "A verificar…" : "Enviar o meu interesse"} <Icon name="arrow" />
-                  </button>
-                  <p className="mt-4 text-center text-[11px] text-[#82909a]">
-                    Os seus dados serão utilizados apenas para contacto sobre a matrícula.
-                  </p>
-                </>
-              )}
-            </form>
+            <div className="rounded-[28px] bg-white p-6 text-[#15324b] shadow-2xl sm:p-9">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#0877a8]">
+                Pré-inscrição
+              </p>
+              <h3 className="mt-2 text-2xl font-extrabold">Pré-inscrição online temporariamente indisponível</h3>
+              <p className="mt-3 text-sm leading-6 text-[#536573]">
+                Para informações sobre matrículas, ligue para a secretaria.
+              </p>
+              <a
+                href="tel:+2382324548"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e6c141] px-5 py-3 text-sm font-extrabold transition hover:bg-[#15324b] hover:text-white"
+              >
+                <Icon name="phone" className="h-4 w-4" /> 232 45 48
+              </a>
+            </div>
           </div>
         </section>
 

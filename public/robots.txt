@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://escoladventista.vercel.app/sitemap.xml
+Sitemap: https://mindelo.educacaoadventista.cv/sitemap.xml

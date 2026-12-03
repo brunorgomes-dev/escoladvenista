@@ -50,41 +50,6 @@
     line-height: 1.08;
     letter-spacing: -0.045em;
   }
-
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    color: #536573;
-    font-size: 0.75rem;
-    font-weight: 700;
-  }
-
-  .field input,
-  .field select {
-    width: 100%;
-    border: 1px solid #dce3e7;
-    border-radius: 0.75rem;
-    background: #f9fafb;
-    padding: 0.85rem 1rem;
-    color: #15324b;
-    font-size: 0.875rem;
-    font-weight: 500;
-    outline: none;
-    transition:
-      border-color 180ms ease,
-      box-shadow 180ms ease;
-  }
-
-  .field input:focus,
-  .field select:focus {
-    border-color: #0877a8;
-    box-shadow: 0 0 0 3px rgb(8 119 168 / 12%);
-  }
-
-  .field input::placeholder {
-    color: #9aa5ad;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
