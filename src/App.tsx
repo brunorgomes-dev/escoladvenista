@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const schoolLocation = "Praça Nova, Mindelo — São Vicente, Cabo Verde";
+
 const levels = [
   {
     age: "6 meses — 3 anos",
@@ -489,7 +491,8 @@ function ArticlePage({
       </main>
 
       <footer className="bg-[#0d273d] px-5 py-8 text-center text-xs text-white/50">
-        © 2026 Escola Adventista de São Vicente · Educar para a Eternidade
+        <p>© 2026 Escola Adventista de São Vicente · Educar para a Eternidade</p>
+        <p className="mt-2">{schoolLocation}</p>
       </footer>
       <BackToTop />
     </div>
@@ -549,8 +552,8 @@ export default function App() {
         <div className="bg-[#0d273d]/85 text-white backdrop-blur-md">
           <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-3 text-[12px] sm:px-8">
             <span className="hidden items-center gap-2 sm:flex">
-              <Icon name="location" className="h-4 w-4 text-[#e6c141]" /> Praça Nova, Mindelo — São
-              Vicente
+              <Icon name="location" className="h-4 w-4 shrink-0 text-[#e6c141]" />
+              <span>{schoolLocation}</span>
             </span>
             <span className="font-semibold tracking-wide">Educar para a Eternidade</span>
             <a
@@ -964,9 +967,9 @@ export default function App() {
               <p className="eyebrow text-[#e6c141]">Onde estamos</p>
               <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">No coração de Mindelo.</h2>
               <p className="mt-5 max-w-lg text-sm leading-7 text-white/65">
-                Avenida 5 de Julho, Praça Nova
+                Avenida 5 de Julho
                 <br />
-                Cidade do Mindelo, São Vicente — Cabo Verde
+                {schoolLocation}
               </p>
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Avenida+5+de+Julho+Praça+Nova+Mindelo+Cabo+Verde"
@@ -1141,7 +1144,7 @@ export default function App() {
             <div className="mt-4 flex flex-col gap-3 text-xs text-white/55">
               <a href="tel:+2382324548" target="_blank" rel="noopener noreferrer">232 45 48</a>
               <a href="mailto:escolaadventista.sv@gmail.com" target="_blank" rel="noopener noreferrer">escolaadventista.sv@gmail.com</a>
-              <span>Praça Nova, Mindelo</span>
+              <span>{schoolLocation}</span>
             </div>
           </div>
         </div>
